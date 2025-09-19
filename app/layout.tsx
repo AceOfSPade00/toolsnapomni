@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   viewport: "width=device-width, initial-scale=1",
 }
 
-// Google AdSense Header Ad Component
+// Google AdSense Header Ad Component - CORRECTED
 function HeaderAd() {
   return (
     <div className="w-full max-w-6xl mx-auto px-4 py-3">
@@ -30,11 +30,15 @@ function HeaderAd() {
         data-ad-format="auto"
         data-full-width-responsive="true"
       />
+      {/* This is the missing piece! It pushes the ad unit to the adsbygoogle array. */}
+      <script>
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
     </div>
   )
 }
 
-// Google AdSense Footer Ad Component
+// Google AdSense Footer Ad Component - CORRECTED
 function FooterAd() {
   return (
     <div className="w-full max-w-6xl mx-auto px-4 py-3">
@@ -47,6 +51,10 @@ function FooterAd() {
         data-ad-format="auto"
         data-full-width-responsive="true"
       />
+      {/* This is the missing piece! It pushes the ad unit to the adsbygoogle array. */}
+      <script>
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
     </div>
   )
 }
